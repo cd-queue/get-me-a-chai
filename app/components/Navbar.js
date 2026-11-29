@@ -10,7 +10,7 @@ const Navbar = () => {
   return (
     <nav className="flex justify-between items-center px-5 h-15 bg-gray-900 text-white">
       <Link href="/" className="logo font-bold text-xl flex items-center">
-        <img src="/tea.gif" alt="logo" width={40} />
+        <img className="invertImg" src="/tea.gif" alt="logo" width={40} />
         <span>GetMeaChai!</span>
       </Link>
 
@@ -47,7 +47,7 @@ const Navbar = () => {
               <ul className="border border-gray-700 rounded-xl shadow-xl p-2">
                 <li>
                   <Link
-                    href="/deshboard"
+                    href="/dashboard"
                     className="block px-4 py-2 rounded-lg hover:bg-gray-900 transition"
                   >
                     Dashboard

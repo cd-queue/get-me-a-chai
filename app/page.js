@@ -6,7 +6,7 @@ export default function Home() {
       <div className="min-h-[44vh] text-white flex flex-col justify-center items-center gap-4">
         <div className="text-3xl font-bold flex justify-center items-center">
           <span>Buy me A Chai</span>
-          <img src="tea.gif" className="w-20" alt="" />
+          <img className="invertImg w-20" src="tea.gif" alt="" />
         </div>
         <p>
           A crowdfunding plateform for creators to fund their projects.
@@ -78,7 +78,6 @@ export default function Home() {
           <iframe width="400" height="250" src="https://www.youtube.com/embed/43gAsHqvkDo?si=aTi-ALtI5Jza2Uz2" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
         </div>
       </div>
-        
     </>
   );
 }
