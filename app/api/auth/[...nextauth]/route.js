@@ -1,5 +1,7 @@
 import NextAuth from "next-auth";
 import GithubProvider from "next-auth/providers/github";
+import User from "@/models/User";
+import Payment from "@/models/Payment";
 
 const handler = NextAuth({
   providers: [
@@ -17,6 +19,7 @@ const handler = NextAuth({
       const client = await mongoos.connect()
 
       // Check if the user is already in the database
+      const currentUser = User.findOne({email: email})
     }
   }
 }
