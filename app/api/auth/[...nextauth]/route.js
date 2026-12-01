@@ -1,5 +1,6 @@
 import NextAuth from "next-auth";
 import GithubProvider from "next-auth/providers/github";
+import mongoose from "mongoose";
 import User from "@/models/User";
 import Payment from "@/models/Payment";
 
@@ -11,17 +12,46 @@ const handler = NextAuth({
     }),
   ],
 
-
   callbacks: {
-  async signIn({ user, account, profile, email, credentials }) {
-    if(account.provider == "github") {
-      // Connect to the database
-      const client = await mongoos.connect()
+  async signIn({ user, account }) {
+    if (account?.provider === "github") {
 
-      // Check if the user is already in the database
-      const currentUser = User.findOne({email: email})
+      // Connect to MongoDB
+      await mongoose.connect(process.env.MONGODB_URI);
+
+      // Get GitHub user's email
+      const userEmail = user.email;
+
+      if (!userEmail) {
+        return false;
+      }
+
+      // Find existing user
+      const currentUser = await User.findOne({
+        email: userEmail,
+      });
+
+      if (!currentUser) {
+
+        // Create new user
+        const newUser = new User({
+          email: userEmail,
+          name: user.name ||
+          userEmail.split("@")[0],
+          username: userEmail.split("@")[0],
+        });
+
+        await newUser.save();
+
+        user.name = newUser.username;
+
+      } else {
+        user.name = currentUser.username;
+      }
     }
-  }
+
+    return true;
+  },
 }
 })
 
