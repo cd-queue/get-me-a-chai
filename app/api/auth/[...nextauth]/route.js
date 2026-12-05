@@ -1,8 +1,8 @@
 import NextAuth from "next-auth";
 import GithubProvider from "next-auth/providers/github";
-import mongoose from "mongoose";
 import User from "@/models/User";
 import Payment from "@/models/Payment";
+import connectDb from "@/db/connectDb";
 
 const handler = NextAuth({
   providers: [
@@ -16,8 +16,9 @@ const handler = NextAuth({
   async signIn({ user, account }) {
     if (account?.provider === "github") {
 
-      // Connect to MongoDB
-      await mongoose.connect(process.env.MONGODB_URI);
+            await connectDb();
+
+
 
       // Get GitHub user's email
       const userEmail = user.email;
@@ -48,11 +49,24 @@ const handler = NextAuth({
       } else {
         user.name = currentUser.username;
       }
+      return true;
     }
-
-    return true;
   },
-}
-})
+  async session({ session, token }) {
+      await connectDb();
 
+      if (session.user?.email) {
+        const dbUser = await User.findOne({
+          email: session.user.email,
+        });
+
+        if (dbUser) {
+          session.user.name = dbUser.username;
+        }
+      }
+
+      return session;
+    },
+  },
+});
 export { handler as GET, handler as POST }
