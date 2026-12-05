@@ -56,7 +56,7 @@ const Navbar = () => {
 
                 <li>
                   <Link
-                    href="/myPage"
+                    href={`${session.user.name}`}
                     className="block px-4 py-2 rounded-lg hover:bg-gray-900 transition"
                   >
                     Your Page

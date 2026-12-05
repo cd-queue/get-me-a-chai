@@ -43,11 +43,6 @@ const handler = NextAuth({
         });
 
         await newUser.save();
-
-        user.name = newUser.username;
-
-      } else {
-        user.name = currentUser.username;
       }
       return true;
     }
